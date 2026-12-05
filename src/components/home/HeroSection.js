@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { ArrowRightIcon, PlayIcon } from '@heroicons/react/24/outline';
 import { FaRocket } from 'react-icons/fa';
 import { FadeIn, ScaleIn, SlideInBottom, HoverScale } from '@/components/AnimatedSection';
+import CountdownSection from '@/components/home/CountdownSection';
 
 export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -26,7 +27,7 @@ export default function HeroSection() {
   }, [heroImages.length]);
 
   return (
-    <section className="relative h-screen min-h-[700px] sm:min-h-[800px] md:min-h-[900px] overflow-hidden bg-white">
+    <section className="relative min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] flex items-center py-10 sm:py-12 md:py-14 pb-16 sm:pb-20 overflow-hidden bg-white">
       {/* Background Images Slider */}
       <div className="absolute inset-0">
         {heroImages.map((image, index) => (
@@ -58,22 +59,22 @@ export default function HeroSection() {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 h-full flex items-center">
+      <div className="relative z-10 w-full flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center">
 
             {/* ICPC Logo */}
             <FadeIn duration={0.8} delay={0.2}>
-              <div className="mb-6 sm:mb-8 flex justify-center">
+              <div className="mb-3 sm:mb-4 flex justify-center">
                 <div className="relative">
                   <div className="absolute inset-0 bg-[#143C68] rounded-2xl sm:rounded-3xl blur-lg opacity-30 scale-110"></div>
-                  <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl border border-[#FDBC1D]/20">
+                  <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-2xl border border-[#FDBC1D]/20">
                     <Image
                       src="/logo.png"
                       alt="ICPC Logo"
                       width={80}
                       height={80}
-                      className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain"
+                      className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 object-contain"
                     />
                   </div>
                 </div>
@@ -81,7 +82,7 @@ export default function HeroSection() {
             </FadeIn>
             
             <ScaleIn delay={0.4} duration={0.8}>
-              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-4 sm:mb-6 text-white tracking-tight">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-2 sm:mb-3 text-white tracking-tight">
                 <span className="text-white">
                   ICPC Sri Lanka
                 </span>
@@ -91,30 +92,37 @@ export default function HeroSection() {
             </ScaleIn>
 
             <FadeIn delay={0.6} duration={0.8}>
-              <div className="flex items-center justify-center gap-2 sm:gap-4 mb-4 sm:mb-6">
-                <div className="h-1 w-12 sm:w-16 bg-[#FDBC1D]/50 rounded-full"></div>
-                <div className="h-2 w-24 sm:w-32 bg-[#FDBC1D] rounded-full"></div>
-                <div className="h-1 w-12 sm:w-16 bg-[#FDBC1D]/50 rounded-full"></div>
+              <div className="flex items-center justify-center gap-2 sm:gap-4 mb-2 sm:mb-3">
+                <div className="h-1 w-10 sm:w-14 bg-[#FDBC1D]/50 rounded-full"></div>
+                <div className="h-1.5 sm:h-2 w-20 sm:w-28 bg-[#FDBC1D] rounded-full"></div>
+                <div className="h-1 w-10 sm:w-14 bg-[#FDBC1D]/50 rounded-full"></div>
               </div>
             </FadeIn>
 
             <SlideInBottom delay={0.8} duration={0.8}>
-              <p className="text-xl sm:text-2xl md:text-4xl mb-4 sm:mb-6 text-[#FDBC1D] font-bold tracking-wide drop-shadow-lg">
+              <p className="text-lg sm:text-2xl md:text-3xl mb-4 sm:mb-6 text-[#FDBC1D] font-bold tracking-wide drop-shadow-lg">
                 Code Beyond Borders
               </p>
             </SlideInBottom>
 
+            {/* Competition Countdown */}
+            <FadeIn delay={0.9} duration={0.8}>
+              <div className="mb-5 sm:mb-7">
+                <CountdownSection />
+              </div>
+            </FadeIn>
+
             <SlideInBottom delay={1} duration={0.8}>
-              <p className="text-base sm:text-lg md:text-xl mb-8 sm:mb-12 max-w-4xl mx-auto leading-relaxed text-white/95 font-medium px-4">
-                <span className="text-[#FDBC1D] font-bold">Join the biggest stage of competitive programming representing Sri Lanka.</span>
+              <p className="text-sm sm:text-base md:text-lg mb-5 sm:mb-7 max-w-3xl mx-auto leading-relaxed text-white/95 font-medium px-4">
+                <span className="text-[#FDBC1D] font-bold">The biggest competitive programming stage in Sri Lanka is almost here.</span>
               </p>
             </SlideInBottom>
 
             <SlideInBottom delay={1.2} duration={0.8}>
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center w-full max-w-3xl mx-auto mb-8 sm:mb-12 px-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center w-full max-w-3xl mx-auto mb-6 sm:mb-8 px-4">
                 <Link
                   href="/registration"
-                  className="relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-[#FDBC1D] text-[#143C68] px-6 sm:px-10 py-3 sm:py-4 rounded-2xl text-lg sm:text-xl font-bold hover:bg-[#e6a91a] transition-all duration-300 shadow-2xl transform hover:scale-105 w-full sm:w-auto"
+                  className="relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-[#FDBC1D] text-[#143C68] px-6 sm:px-8 py-2.5 sm:py-3.5 rounded-2xl text-base sm:text-lg font-bold hover:bg-[#e6a91a] transition-all duration-300 shadow-2xl transform hover:scale-105 w-full sm:w-auto"
                 >
                   <FaRocket className="w-4 h-4 sm:w-5 sm:h-5" />
                   <span>Register Now</span>
@@ -122,7 +130,7 @@ export default function HeroSection() {
                 </Link>
                 <Link
                   href="/about"
-                  className="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-white/20 backdrop-blur-md border border-white/30 text-white px-6 sm:px-10 py-3 sm:py-4 rounded-2xl text-lg sm:text-xl font-bold hover:bg-white hover:text-[#143C68] transition-all duration-300 shadow-2xl transform hover:scale-105 w-full sm:w-auto"
+                  className="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-white/20 backdrop-blur-md border border-white/30 text-white px-6 sm:px-8 py-2.5 sm:py-3.5 rounded-2xl text-base sm:text-lg font-bold hover:bg-white hover:text-[#143C68] transition-all duration-300 shadow-2xl transform hover:scale-105 w-full sm:w-auto"
                 >
                   <PlayIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                   <span>Learn More</span>
@@ -132,26 +140,26 @@ export default function HeroSection() {
 
             {/* Quick Stats */}
             <FadeIn delay={1.4} duration={0.8}>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6 max-w-5xl mx-auto px-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-5 max-w-4xl mx-auto px-4">
                 <HoverScale>
-                  <div className="group bg-white/95 backdrop-blur-md border border-[#FDBC1D]/30 rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl text-center hover:bg-white transition-all duration-300">
-                    <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#143C68] mb-1 sm:mb-2 group-hover:text-[#FDBC1D] transition-colors">100+</div>
-                    <div className="text-sm sm:text-base md:text-lg text-[#143C68] font-semibold">Countries</div>
-                    <div className="text-xs text-gray-600 mt-1">Participating</div>
+                  <div className="group bg-white/95 backdrop-blur-md border border-[#FDBC1D]/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-2xl text-center hover:bg-white transition-all duration-300">
+                    <div className="text-xl sm:text-2xl md:text-3xl font-bold text-[#143C68] mb-0.5 sm:mb-1 group-hover:text-[#FDBC1D] transition-colors">100+</div>
+                    <div className="text-xs sm:text-sm md:text-base text-[#143C68] font-semibold">Countries</div>
+                    <div className="text-xs text-gray-600 mt-0.5">Participating</div>
                   </div>
                 </HoverScale>
                 <HoverScale>
-                  <div className="group bg-white/95 backdrop-blur-md border border-[#FDBC1D]/30 rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl text-center hover:bg-white transition-all duration-300">
-                    <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#143C68] mb-1 sm:mb-2 group-hover:text-[#FDBC1D] transition-colors">3,000+</div>
-                    <div className="text-sm sm:text-base md:text-lg text-[#143C68] font-semibold">Universities</div>
-                    <div className="text-xs text-gray-600 mt-1">Worldwide</div>
+                  <div className="group bg-white/95 backdrop-blur-md border border-[#FDBC1D]/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-2xl text-center hover:bg-white transition-all duration-300">
+                    <div className="text-xl sm:text-2xl md:text-3xl font-bold text-[#143C68] mb-0.5 sm:mb-1 group-hover:text-[#FDBC1D] transition-colors">3,000+</div>
+                    <div className="text-xs sm:text-sm md:text-base text-[#143C68] font-semibold">Universities</div>
+                    <div className="text-xs text-gray-600 mt-0.5">Worldwide</div>
                   </div>
                 </HoverScale>
                 <HoverScale>
-                  <div className="group bg-white/95 backdrop-blur-md border border-[#FDBC1D]/30 rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl text-center hover:bg-white transition-all duration-300">
-                    <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#143C68] mb-1 sm:mb-2 group-hover:text-[#FDBC1D] transition-colors">60,000+</div>
-                    <div className="text-sm sm:text-base md:text-lg text-[#143C68] font-semibold">Students</div>
-                    <div className="text-xs text-gray-600 mt-1">Competing</div>
+                  <div className="group bg-white/95 backdrop-blur-md border border-[#FDBC1D]/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-2xl text-center hover:bg-white transition-all duration-300">
+                    <div className="text-xl sm:text-2xl md:text-3xl font-bold text-[#143C68] mb-0.5 sm:mb-1 group-hover:text-[#FDBC1D] transition-colors">60,000+</div>
+                    <div className="text-xs sm:text-sm md:text-base text-[#143C68] font-semibold">Students</div>
+                    <div className="text-xs text-gray-600 mt-0.5">Competing</div>
                   </div>
                 </HoverScale>
               </div>
@@ -161,7 +169,7 @@ export default function HeroSection() {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20">
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
         <div className="flex flex-col items-center gap-2 text-white/80">
           <span className="text-sm font-medium">Scroll to explore</span>
           <div className="animate-bounce">
