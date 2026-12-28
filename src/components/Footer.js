@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { FaFacebook, FaWhatsapp, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaYoutube } from 'react-icons/fa';
-import { UserIcon, BuildingOfficeIcon, BoltIcon } from '@heroicons/react/24/outline';
+import { UserIcon, BuildingOfficeIcon, BoltIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 
 export default function Footer() {
   return (
@@ -133,6 +133,7 @@ export default function Footer() {
                   Contact Us
                 </a>
               </li>
+              <FooterLink href="/downloads">Downloads</FooterLink>
             </ul>
           </div>
         </div>
@@ -248,22 +249,28 @@ export default function Footer() {
           <div className="text-center border-t border-white/20 pt-4">
             <p className="text-white/90 text-xs sm:text-sm">
               Developed by{' '}
-              <a
-                href="https://www.hiruna.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#FDBC1D] font-bold transition-colors inline-flex items-center gap-1 group"
-              >
-                Hiruna Gallage
-                <svg className="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
+              <DeveloperLink href="https://www.hiruna.dev">Hiruna Gallage</DeveloperLink>
+              {' and '}
+              <DeveloperLink href="https://www.mininduabeywardena.xyz/">Minindu Abeywardena</DeveloperLink>
             </p>
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+function DeveloperLink({ href, children }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-[#FDBC1D] font-bold inline-flex items-center gap-1 group"
+    >
+      {children}
+      <ArrowTopRightOnSquareIcon className="w-3 h-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+    </a>
   );
 }
 
@@ -284,8 +291,8 @@ function SocialLink({ href, icon, label }) {
 function FooterLink({ href, children }) {
   return (
     <li>
-      <Link 
-        href={href} 
+      <Link
+        href={href}
         className="text-white hover:text-[#FDBC1D] transition-colors font-semibold text-sm sm:text-base flex items-center gap-2 group"
       >
         <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
