@@ -1,41 +1,18 @@
 'use client';
 
+import { useState } from 'react';
 import { FaTrophy, FaStar } from 'react-icons/fa';
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem } from '@/components/AnimatedSection';
+import { finalists } from '@/data/finalistsData';
+
+const seasons = [
+  { id: '2025-26', label: 'ICPC Sri Lanka Finalists 25/26' },
+  { id: '2026-27', label: 'ICPC Sri Lanka Finalists 26/27' },
+];
 
 export default function QualifiedTeams() {
-  const teams = [
-    { name: '3D-X', university: 'Chennai Institute of Technology' },
-    { name: 'AfterShock', university: 'East West University' },
-    { name: 'APX', university: 'Chennai Institute of Technology' },
-    { name: 'Binary Titans', university: 'University of Vavuniya' },
-    { name: 'Cache Crew', university: 'Chennai Institute of Technology' },
-    { name: 'Ceymoss', university: 'Sri Lanka Institute of Information Technology' },
-    { name: 'Vizhaiyor', university: 'University of Peradeniya' },
-    { name: 'Velosphere', university: 'University of Moratuwa' },
-    { name: 'DevSync', university: 'Sri Lanka Institute of Information Technology' },
-    { name: 'Vanguard', university: 'University of Peradeniya' },
-    { name: 'Exit code 0', university: 'Chennai Institute of Technology' },
-    { name: 'TLEMora', university: 'University of Moratuwa' },
-    { name: 'TechnoLogic', university: 'Indian Institute of Technology, Kharagpur' },
-    { name: 'HelloWorld', university: 'University of Colombo' },
-    { name: 'Infinite_coders', university: 'University of Peradeniya' },
-    { name: 'LastMinuteLazies', university: 'University of Peradeniya' },
-    { name: 'Logic Legion 1.0', university: 'Sri Lanka Institute of Information Technology' },
-    { name: 'Nasakarar', university: 'University of Peradeniya' },
-    { name: 'Team Axion', university: 'Wayamba University of Sri Lanka' },
-    { name: 'NovaCore', university: 'University of Peradeniya' },
-    { name: 'O (infinity)', university: 'Chennai Institute of Technology' },
-    { name: 'Syntax09', university: 'University of Peradeniya' },
-    { name: 'RandomCoders', university: 'Chennai Institute of Technology' },
-    { name: 'RePeaTers', university: 'University of Kelaniya' },
-    { name: 'Supreme coders', university: 'Chennai Institute of Technology' },
-    { name: 'Stackstorm', university: 'University of Peradeniya' },
-    { name: 'Syntax Warriors', university: 'Sri Lanka Institute of Information Technology' },
-    { name: 'Team Xcode', university: 'Open University of Sri Lanka' },
-    { name: 'Empyrean', university: 'Empyrean School' },
-    { name: 'Team Glory', university: 'Sri Lanka Institute of Information Technology' }
-  ];
+  const [activeSeason, setActiveSeason] = useState('2026-27');
+  const teams = finalists[activeSeason] || [];
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -60,8 +37,25 @@ export default function QualifiedTeams() {
             </h1>
             <div className="h-2 w-20 sm:w-24 bg-[#FDBC1D] mx-auto mb-8 sm:mb-10 rounded-full"></div>
             <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-[#FDBC1D] font-semibold max-w-4xl mx-auto px-4">
-              Top 30 Teams from Preliminary Online Round
+              Top {teams.length} Teams from Preliminary Online Round
             </p>
+
+            {/* Season Tabs */}
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+              {seasons.map((season) => (
+                <button
+                  key={season.id}
+                  onClick={() => setActiveSeason(season.id)}
+                  className={`px-5 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-sm sm:text-base md:text-lg font-bold transition-all duration-300 shadow-lg cursor-pointer ${
+                    activeSeason === season.id
+                      ? 'bg-[#FDBC1D] text-[#143C68] shadow-xl'
+                      : 'bg-white/10 text-white hover:bg-white/20 border-2 border-white/30'
+                  }`}
+                >
+                  {season.label}
+                </button>
+              ))}
+            </div>
           </div>
         </section>
       </FadeIn>
@@ -71,10 +65,10 @@ export default function QualifiedTeams() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn delay={0.2}>
             <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
-              <StaggerContainer>
+              <StaggerContainer key={activeSeason}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                  {teams.map((team) => (
-                    <StaggerItem key={team.name}>
+                  {teams.map((team, index) => (
+                    <StaggerItem key={`${activeSeason}-${team.name}-${index}`}>
                       <TeamCard
                         name={team.name}
                         university={team.university}
@@ -87,7 +81,7 @@ export default function QualifiedTeams() {
               {/* Note Section */}
               <div className="mt-8 sm:mt-10 md:mt-12 pt-6 sm:pt-8 border-t-2 border-gray-200">
                 <p className="text-sm sm:text-base text-gray-600 text-center font-medium leading-relaxed">
-                  <span className="font-bold text-[#143C68]">Note:</span> Kindly note that this list shows the top 30 teams arranged by team number rather than contest rankings.
+                  <span className="font-bold text-[#143C68]">Note:</span> Kindly note that this list shows the top {teams.length} teams arranged by team number rather than contest rankings.
                 </p>
               </div>
             </div>
