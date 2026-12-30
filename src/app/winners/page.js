@@ -7,7 +7,6 @@ import {
   FaMedal,
   FaGlobeAsia,
   FaGlobeAmericas,
-  FaHourglassHalf,
   FaLaptopCode,
   FaStar,
   FaSearch,
@@ -19,6 +18,28 @@ import { finalists } from '@/data/finalistsData';
 // ---------------------------------------------------------
 // DATA: ONSITE RESULTS
 // ---------------------------------------------------------
+const onsite2026TopResults = [
+  { rank: 'Champions', team: 'Hehe', university: 'University of Colombo', image: '/winner/2026-27/hehe.jpg', medal: 'gold' },
+  { rank: '1st Runners-Up', team: 'XOR', university: 'University of Moratuwa', image: '/winner/2026-27/xor.jpg', medal: 'silver' },
+  { rank: '2nd Runners-Up', team: '2.6 Hog Riders', university: 'Indian Institute of Technology, Kanpur', image: '/winner/2026-27/hog-riders.jpg', medal: 'bronze' },
+  { rank: '3rd Runners-Up', team: 'Hackophiles', university: 'University of Peradeniya', image: '/winner/2026-27/hackophiles.jpg' },
+  { rank: '4th Runners-Up', team: 'Nocturnals', university: 'University of Peradeniya', image: '/winner/2026-27/nocturnals.jpg' },
+];
+
+const specialAwards2026 = [
+  {
+    ...onsite2026TopResults[0],
+    problems: [
+      "King Dhatusena's Canals", 'Guard Towers of Galle Fort', 'Islands of the Jaffna Peninsula',
+      'Sharing the Water of the Tanks', 'Sigiriya Water Pumps', 'Colombo to Ella with Coupons',
+    ],
+  },
+  { team: 'Velosphere', university: 'University of Moratuwa', image: '/winner/2026-27/velosphere.jpg', problems: ['Ella Odyssey'] },
+  { ...onsite2026TopResults[1], problems: ['Kandy Esala Perahera', 'Waterfall Trek'] },
+  { team: 'Arceus2004', university: 'University of Moratuwa', image: '/winner/2026-27/arceus2004.jpg', problems: ['Leopards of Yala'] },
+  { team: 'BLE', university: 'University of Moratuwa', image: '/winner/2026-27/ble.jpg', award: "Best Women's Team" },
+];
+
 const onsite2025TopResults = [
   { rank: 'Champions', team: 'Team Glory', university: 'SLIIT, Sri Lanka', image: '/winner/01_TeamGlory.jpg', medal: 'gold' },
   { rank: '1st Runners-Up', team: 'TLEMora', university: 'University of Moratuwa', image: '/winner/02_Telemora.jpg', medal: 'silver' },
@@ -171,260 +192,271 @@ function OnsiteRoundResults({ selectedSeason }) {
 
   return (
     <div className="space-y-16 sm:space-y-24">
-      {/* Season 2026-27 (Most Recent at Top) */}
       {show2026 && (
-        <section id="onsite-2026-27" className="relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8 sm:mb-10">
-              <FadeIn>
-                <div className="inline-flex items-center gap-2 bg-[#143C68] text-[#FDBC1D] px-5 py-2.5 rounded-full font-bold text-sm shadow-md">
-                  <FaTrophy className="w-4 h-4" />
-                  ICPC SRI LANKA 2026/27 &mdash; REGIONAL ONSITE ROUND
-                </div>
-              </FadeIn>
-            </div>
-
-            <ScaleIn>
-              <div className="max-w-3xl mx-auto">
-                <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12 text-center border-t-8 border-[#FDBC1D]">
-                  <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#143C68] text-[#FDBC1D] mb-6 shadow-lg">
-                    <FaHourglassHalf className="w-8 h-8 sm:w-10 sm:h-10 animate-pulse" />
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#143C68] mb-4">
-                    Results Coming Soon
-                  </h3>
-                  <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto">
-                    The ICPC Sri Lanka 2026/27 Regional Onsite Round is yet to be held. Winners will be
-                    published here as soon as the contest concludes.
-                  </p>
-                  <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-amber-50 text-amber-800 rounded-full text-sm font-semibold border border-amber-200">
-                    <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-                    Contest Scheduled &bull; Stay Tuned
-                  </div>
-                </div>
-              </div>
-            </ScaleIn>
-          </div>
-        </section>
+        <OnsiteSeason
+          season="2026/27"
+          results={onsite2026TopResults}
+          champion={onsite2026TopResults[0]}
+          qualifiers={onsite2026TopResults.slice(1)}
+          regional="Sri Lanka"
+          host="Uzbekistan"
+          awards={specialAwards2026}
+        />
       )}
-
-      {/* Season 2025-26 */}
       {show2025 && (
-        <section id="onsite-2025-26" className="relative">
-          {/* Season Badge Header */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10 sm:mb-14">
-            <FadeIn>
-              <div className="inline-flex items-center gap-2 bg-[#FDBC1D] text-[#143C68] px-5 py-2.5 rounded-full font-bold text-sm sm:text-base shadow-md">
-                <FaTrophy className="w-4 h-4 sm:w-5 sm:h-5" />
-                ICPC SRI LANKA 2025/26 &mdash; CONTEST CONCLUDED
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#143C68] mt-4 mb-2">
-                2025/26 Regional Onsite Winners
-              </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg">
-                Official final standings and qualifiers from the inaugural ICPC Sri Lanka Regional Contest.
-              </p>
-            </FadeIn>
-          </div>
-
-          {/* Top Results Section */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20">
-            <FadeIn>
-              <div className="text-center mb-8 sm:mb-12">
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#143C68] mb-2">
-                  Competition Results
-                </h3>
-                <p className="text-gray-600 max-w-2xl mx-auto">
-                  Congratulations to all participating teams for their outstanding performance!
-                </p>
-              </div>
-            </FadeIn>
-
-            <div className="max-w-4xl mx-auto">
-              <StaggerContainer className="space-y-4">
-                {onsite2025TopResults.map((result, index) => (
-                  <StaggerItem key={index}>
-                    <div
-                      className={`bg-white rounded-2xl shadow-lg p-5 sm:p-7 border-l-4 transition-all duration-300 hover:shadow-xl ${
-                        index === 0
-                          ? 'border-[#FFD700] bg-gradient-to-r from-[#FFD700]/10 to-white'
-                          : result.medal === 'silver'
-                          ? 'border-gray-400 bg-gradient-to-r from-gray-100 to-white'
-                          : result.medal === 'bronze'
-                          ? 'border-amber-600 bg-gradient-to-r from-amber-50 to-white'
-                          : 'border-[#143C68]'
-                      }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div
-                          className={`flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl shadow-md ${
-                            index === 0
-                              ? 'bg-[#FFD700] text-[#143C68]'
-                              : result.medal === 'silver'
-                              ? 'bg-gray-400 text-white'
-                              : result.medal === 'bronze'
-                              ? 'bg-amber-600 text-white'
-                              : 'bg-[#143C68] text-white'
-                          }`}
-                        >
-                          {index === 0 ? <FaTrophy className="w-6 h-6 sm:w-8 sm:h-8" /> : index + 1}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div
-                            className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-1 sm:mb-2 ${
-                              index === 0
-                                ? 'bg-[#FFD700] text-[#143C68]'
-                                : result.medal === 'silver'
-                                ? 'bg-gray-400 text-white'
-                                : result.medal === 'bronze'
-                                ? 'bg-amber-600 text-white'
-                                : 'bg-[#143C68] text-white'
-                            }`}
-                          >
-                            {result.rank}
-                          </div>
-                          <h4 className="text-xl sm:text-2xl font-bold text-[#143C68] mb-0.5 truncate">
-                            {result.team}
-                          </h4>
-                          <p className="text-gray-600 font-medium text-sm sm:text-base">
-                            {result.university}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            </div>
-          </div>
-
-          {/* World Finals Qualifier Section */}
-          <div className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-[#143C68] to-[#1a4d7f] mb-16 sm:mb-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <FadeIn>
-                <div className="text-center mb-10 sm:mb-14">
-                  <div className="inline-flex items-center gap-2 bg-[#FDBC1D] text-[#143C68] px-4 py-2 rounded-full font-bold text-sm mb-4 sm:mb-6 shadow-md">
-                    <FaGlobeAmericas className="w-4 h-4" />
-                    WORLD FINALS
-                  </div>
-                  <h3 className="text-3xl sm:text-4xl font-bold text-white mb-3">
-                    World Finals Qualifier
-                  </h3>
-                  <p className="text-white/80 max-w-3xl mx-auto text-base sm:text-lg">
-                    ICPC Asia Peradeniya Gold Medal Winner
-                  </p>
-                </div>
-              </FadeIn>
-
-              <ScaleIn>
-                <div className="max-w-4xl mx-auto">
-                  <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
-                    {onsite2025WorldFinalsQualifier.image && (
-                      <div className="relative w-full h-64 sm:h-80 md:h-96">
-                        <Image
-                          src={onsite2025WorldFinalsQualifier.image}
-                          alt={onsite2025WorldFinalsQualifier.team}
-                          fill
-                          className="object-cover"
-                        />
-                        <div className="absolute top-4 right-4 bg-[#FFD700] text-[#143C68] px-4 py-2 rounded-full font-bold flex items-center gap-2 shadow-lg">
-                          <FaMedal className="w-4 h-4" />
-                          Gold Medal Winner
-                        </div>
-                      </div>
-                    )}
-                    <div className="p-6 sm:p-8 text-center bg-gradient-to-br from-[#FFD700]/20 to-[#FDBC1D]/10">
-                      <h4 className="text-2xl sm:text-3xl font-bold text-[#143C68] mb-2">
-                        {onsite2025WorldFinalsQualifier.team}
-                      </h4>
-                      <p className="text-lg text-gray-700 font-semibold mb-4">
-                        {onsite2025WorldFinalsQualifier.university}
-                      </p>
-                      <div className="bg-[#143C68] text-white px-6 py-3.5 rounded-xl inline-block shadow-md">
-                        <p className="font-bold text-base sm:text-lg">
-                          Successfully Qualified for the ICPC World Finals
-                        </p>
-                        <p className="text-[#FDBC1D] font-semibold text-sm sm:text-base">
-                          To be held in the United Arab Emirates
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ScaleIn>
-            </div>
-          </div>
-
-          {/* Asia West Regional Qualifiers Section */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20">
-            <FadeIn>
-              <div className="text-center mb-10 sm:mb-14">
-                <div className="inline-flex items-center gap-2 bg-[#143C68] text-white px-4 py-2 rounded-full font-bold text-sm mb-4 sm:mb-6 shadow-md">
-                  <FaGlobeAsia className="w-4 h-4" />
-                  ASIA WEST REGIONAL
-                </div>
-                <h3 className="text-3xl sm:text-4xl font-bold text-[#143C68] mb-3">
-                  Asia West Regional Qualifiers
-                </h3>
-                <p className="text-gray-600 max-w-3xl mx-auto text-base sm:text-lg">
-                  The following teams qualified to represent Sri Lanka at the ICPC Asia West Regional Contest in India!
-                </p>
-              </div>
-            </FadeIn>
-
-            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-              {onsite2025AsiaWestQualifiers.map((team, index) => (
-                <StaggerItem
-                  key={index}
-                  className={
-                    index < 3
-                      ? 'lg:col-span-2'
-                      : index === 3
-                      ? 'lg:col-span-2 lg:col-start-2'
-                      : 'lg:col-span-2'
-                  }
-                >
-                  <div className="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-[#143C68] hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
-                    {team.image && (
-                      <div className="relative w-full h-48 sm:h-56">
-                        <Image
-                          src={team.image}
-                          alt={team.team}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-center">
-                      <h4 className="text-xl font-bold text-[#143C68] mb-1">{team.team}</h4>
-                      <p className="text-gray-600 text-sm sm:text-base">{team.university}</p>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </div>
-
-          {/* Thank You Section */}
-          <div className="py-12 sm:py-16 bg-[#143C68]">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              <FadeIn>
-                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-                  Thank You to All Participants!
-                </h3>
-                <p className="text-white/80 text-base sm:text-lg mb-6 leading-relaxed">
-                  ICPC Sri Lanka 2025/26 was a historic success. We thank all teams, coaches, volunteers,
-                  and sponsors who made this event possible.
-                </p>
-                <p className="text-[#FDBC1D] font-bold text-xl sm:text-2xl">
-                  See you at the next ICPC!
-                </p>
-              </FadeIn>
-            </div>
-          </div>
-        </section>
+        <OnsiteSeason
+          season="2025/26"
+          results={onsite2025TopResults}
+          champion={onsite2025WorldFinalsQualifier}
+          qualifiers={onsite2025AsiaWestQualifiers}
+          regional="Peradeniya"
+          host="the United Arab Emirates"
+        />
       )}
     </div>
+  );
+}
+
+function OnsiteSeason({ season, results, champion, qualifiers, regional, host, awards }) {
+  return (
+    <section id={`onsite-${season.replace("/", "-")}`} className="relative">
+      {/* Season Badge Header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10 sm:mb-14">
+        <FadeIn>
+          <div className="inline-flex items-center gap-2 bg-[#FDBC1D] text-[#143C68] px-5 py-2.5 rounded-full font-bold text-sm sm:text-base shadow-md">
+            <FaTrophy className="w-4 h-4 sm:w-5 sm:h-5" />
+            ICPC SRI LANKA {season} &mdash; CONTEST CONCLUDED
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#143C68] mt-4 mb-2">
+            {season} Regional Onsite Winners
+          </h2>
+          <p className="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg">
+            Official final standings and qualifiers from the ICPC Sri Lanka Regional Contest.
+          </p>
+        </FadeIn>
+      </div>
+
+      {/* Top Results Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20">
+        <FadeIn>
+          <div className="text-center mb-8 sm:mb-12">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#143C68] mb-2">
+              Competition Results
+            </h3>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Congratulations to all participating teams for their outstanding performance!
+            </p>
+          </div>
+        </FadeIn>
+
+        <div className="max-w-4xl mx-auto">
+          <StaggerContainer className="space-y-4">
+            {results.map((result, index) => (
+              <StaggerItem key={index}>
+                <div
+                  className={`bg-white rounded-2xl shadow-lg p-5 sm:p-7 border-l-4 transition-all duration-300 hover:shadow-xl ${
+                    index === 0
+                      ? 'border-[#FFD700] bg-gradient-to-r from-[#FFD700]/10 to-white'
+                      : result.medal === 'silver'
+                      ? 'border-gray-400 bg-gradient-to-r from-gray-100 to-white'
+                      : result.medal === 'bronze'
+                      ? 'border-amber-600 bg-gradient-to-r from-amber-50 to-white'
+                      : 'border-[#143C68]'
+                  }`}
+                >
+                  <div className="flex items-center gap-4">
+                    <div
+                      className={`flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl shadow-md ${
+                        index === 0
+                          ? 'bg-[#FFD700] text-[#143C68]'
+                          : result.medal === 'silver'
+                          ? 'bg-gray-400 text-white'
+                          : result.medal === 'bronze'
+                          ? 'bg-amber-600 text-white'
+                          : 'bg-[#143C68] text-white'
+                      }`}
+                    >
+                      {index === 0 ? <FaTrophy className="w-6 h-6 sm:w-8 sm:h-8" /> : index + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div
+                        className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-1 sm:mb-2 ${
+                          index === 0
+                            ? 'bg-[#FFD700] text-[#143C68]'
+                            : result.medal === 'silver'
+                            ? 'bg-gray-400 text-white'
+                            : result.medal === 'bronze'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-[#143C68] text-white'
+                        }`}
+                      >
+                        {result.rank}
+                      </div>
+                      <h4 className="text-xl sm:text-2xl font-bold text-[#143C68] mb-0.5 truncate">
+                        {result.team}
+                      </h4>
+                      <p className="text-gray-600 font-medium text-sm sm:text-base">
+                        {result.university}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </div>
+
+      {/* World Finals Qualifier Section */}
+      <div className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-[#143C68] to-[#1a4d7f] mb-16 sm:mb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FadeIn>
+            <div className="text-center mb-10 sm:mb-14">
+              <div className="inline-flex items-center gap-2 bg-[#FDBC1D] text-[#143C68] px-4 py-2 rounded-full font-bold text-sm mb-4 sm:mb-6 shadow-md">
+                <FaGlobeAmericas className="w-4 h-4" />
+                WORLD FINALS
+              </div>
+              <h3 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+                World Finals Qualifier
+              </h3>
+              <p className="text-white/80 max-w-3xl mx-auto text-base sm:text-lg">
+                ICPC Asia {regional} Gold Medal Winner
+              </p>
+            </div>
+          </FadeIn>
+
+          <ScaleIn>
+            <div className="max-w-4xl mx-auto">
+              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                {champion.image && (
+                  <div className="relative w-full aspect-[3/2]">
+                    <Image
+                      src={champion.image}
+                      alt={champion.team}
+                      fill
+                      className="object-cover"
+                    />
+                    <div className="absolute top-4 right-4 bg-[#FFD700] text-[#143C68] px-4 py-2 rounded-full font-bold flex items-center gap-2 shadow-lg">
+                      <FaMedal className="w-4 h-4" />
+                      Gold Medal Winner
+                    </div>
+                  </div>
+                )}
+                <div className="p-6 sm:p-8 text-center bg-gradient-to-br from-[#FFD700]/20 to-[#FDBC1D]/10">
+                  <h4 className="text-2xl sm:text-3xl font-bold text-[#143C68] mb-2">
+                    {champion.team}
+                  </h4>
+                  <p className="text-lg text-gray-700 font-semibold mb-4">
+                    {champion.university}
+                  </p>
+                  <div className="bg-[#143C68] text-white px-6 py-3.5 rounded-xl inline-block shadow-md">
+                    <p className="font-bold text-base sm:text-lg">
+                      Successfully Qualified for the ICPC World Finals
+                    </p>
+                    <p className="text-[#FDBC1D] font-semibold text-sm sm:text-base">
+                      To be held in {host}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScaleIn>
+        </div>
+      </div>
+
+      {/* Asia West Regional Qualifiers Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-20">
+        <FadeIn>
+          <div className="text-center mb-10 sm:mb-14">
+            <div className="inline-flex items-center gap-2 bg-[#143C68] text-white px-4 py-2 rounded-full font-bold text-sm mb-4 sm:mb-6 shadow-md">
+              <FaGlobeAsia className="w-4 h-4" />
+              ASIA WEST REGIONAL
+            </div>
+            <h3 className="text-3xl sm:text-4xl font-bold text-[#143C68] mb-3">
+              Asia West Regional Qualifiers
+            </h3>
+            <p className="text-gray-600 max-w-3xl mx-auto text-base sm:text-lg">
+              The following teams qualified for the ICPC Asia West Regional Contest in India!
+            </p>
+          </div>
+        </FadeIn>
+
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          {qualifiers.map((team, index) => (
+            <StaggerItem
+              key={index}
+              className={
+                qualifiers.length === 4
+                  ? 'lg:col-span-3'
+                  : index < 3
+                  ? 'lg:col-span-2'
+                  : index === 3
+                  ? 'lg:col-span-2 lg:col-start-2'
+                  : 'lg:col-span-2'
+              }
+            >
+              <div className="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-[#143C68] hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
+                {team.image && (
+                  <div className="relative w-full aspect-[3/2]">
+                    <Image
+                      src={team.image}
+                      alt={team.team}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-center">
+                  <h4 className="text-xl font-bold text-[#143C68] mb-1">{team.team}</h4>
+                  <p className="text-gray-600 text-sm sm:text-base">{team.university}</p>
+                </div>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </div>
+
+      {awards && (
+        <div className="max-w-4xl mx-auto px-4 mb-16">
+          <h3 className="text-center text-3xl font-bold text-[#143C68] mb-8">Special Awards</h3>
+          <div className="space-y-6">
+            {awards.map(({ team, university, image, problems, award }) => (
+              <article key={team} className="flex flex-col sm:flex-row items-center overflow-hidden bg-white rounded-2xl shadow-lg">
+                <Image src={image} alt={team} width={600} height={400} className="w-full sm:w-2/5 h-auto" />
+                <div className="w-full p-6">
+                  <h4 className="text-xl font-bold text-[#143C68]">{team}</h4>
+                  <p className="text-gray-600">{university}</p>
+                  <p className="mt-3 font-bold text-[#143C68]">{award || 'First to Solve'}</p>
+                  {problems && (
+                    <ul className="list-disc pl-5 text-gray-700 marker:text-[#FDBC1D]">
+                      {problems.map(problem => <li key={problem}>{problem}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Thank You Section */}
+      <div className="py-12 sm:py-16 bg-[#143C68]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <FadeIn>
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+              Thank You to All Participants!
+            </h3>
+            <p className="text-white/80 text-base sm:text-lg mb-6 leading-relaxed">
+              ICPC Sri Lanka {season} was a historic success. We thank all teams, coaches, volunteers,
+              and sponsors who made this event possible.
+            </p>
+            <p className="text-[#FDBC1D] font-bold text-xl sm:text-2xl">
+              See you at the next ICPC!
+            </p>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
   );
 }
 

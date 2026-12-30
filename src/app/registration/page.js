@@ -313,69 +313,44 @@ function PreliminaryRegistrationContent() {
       <div className="space-y-6">
         <RegistrationInfoPoint
           icon={<FaFileAlt className="w-6 h-6" />}
-          text={
-            <>
-              Register locally using the{' '}
-              <a
-                href="https://forms.gle/aT5KV7kHCW5QkDrF9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#143C68] font-bold underline hover:text-[#FDBC1D] transition-colors"
-              >
-                official Google Form
-              </a>
-              {' '}provided.
-            </>
-          }
+          text="Local registration used the official Google Form."
         />
         <RegistrationInfoPoint
           icon={<FaGlobe className="w-6 h-6" />}
-          text={
-            <>
-              After your local registration is verified, register your team on the{' '}
-              <a
-                href="https://icpc.global/regionals/finder/Asia-Peradeniya-Preliminary-2027"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#143C68] font-bold underline hover:text-[#FDBC1D] transition-colors"
-              >
-                ICPC Global Site
-              </a>
-              .
-            </>
-          }
+          text="After local verification, teams registered on the ICPC Global site."
         />
         <RegistrationInfoPoint
           icon={<FaCheckCircle className="w-6 h-6" />}
-          text="Once both registrations are complete, your team will be eligible to participate in the Preliminary Online Round."
+          text="Teams had to complete both registrations to participate in the Preliminary Online Round."
         />
         <RegistrationInfoPoint
           icon={<FaMoneyBill className="w-6 h-6" />}
-          text="No registration fee is required for the online round."
+          text="No registration fee was required for the online round."
         />
         <RegistrationInfoPoint
           icon={<FaMoneyBill className="w-6 h-6" />}
-          text="IEEE Membership is not required."
+          text="IEEE membership was not required."
         />
       </div>
       
       <div className="pt-6 sm:pt-8 border-t-2 border-gray-200 space-y-4">
-        <a
-          href="https://forms.gle/aT5KV7kHCW5QkDrF9"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 sm:px-12 py-3 sm:py-4 bg-[#143C68] text-white rounded-xl sm:rounded-2xl text-base sm:text-lg md:text-xl font-bold hover:bg-[#1e4a7a] transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-2xl"
-        >
-          Register Now
-        </a>
-        <a
-          href="https://icpc.global/regionals/finder/Asia-Peradeniya-Preliminary-2027"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full sm:w-auto sm:ml-4 inline-flex items-center justify-center gap-2 px-8 sm:px-12 py-3 sm:py-4 bg-white text-[#143C68] border-2 border-[#143C68] rounded-xl sm:rounded-2xl text-base sm:text-lg md:text-xl font-bold hover:bg-[#143C68] hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-2xl"
-        >
-          Register on ICPC Global
-        </a>
+        <p className="font-semibold text-[#143C68]">Registration for the Preliminary Online Round is closed.</p>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <button
+            type="button"
+            disabled
+            className="px-8 sm:px-12 py-3 sm:py-4 bg-gray-200 text-gray-600 rounded-xl sm:rounded-2xl text-base sm:text-lg md:text-xl font-bold cursor-not-allowed"
+          >
+            Register Now
+          </button>
+          <button
+            type="button"
+            disabled
+            className="px-8 sm:px-12 py-3 sm:py-4 border-2 border-gray-300 text-gray-600 rounded-xl sm:rounded-2xl text-base sm:text-lg md:text-xl font-bold cursor-not-allowed"
+          >
+            Register on ICPC Global
+          </button>
+        </div>
       </div>
     </div>
   );

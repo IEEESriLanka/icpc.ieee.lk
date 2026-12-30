@@ -4,9 +4,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { ArrowRightIcon, PlayIcon } from '@heroicons/react/24/outline';
-import { FaRocket } from 'react-icons/fa';
+import { FaAward } from 'react-icons/fa';
 import { FadeIn, ScaleIn, SlideInBottom, HoverScale } from '@/components/AnimatedSection';
-import CountdownSection from '@/components/home/CountdownSection';
+import CompetitionAnnouncement from '@/components/home/CompetitionAnnouncement';
 
 export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -105,27 +105,27 @@ export default function HeroSection() {
               </p>
             </SlideInBottom>
 
-            {/* Competition Countdown */}
+            {/* Competition announcement */}
             <FadeIn delay={0.9} duration={0.8}>
               <div className="mb-5 sm:mb-7">
-                <CountdownSection />
+                <CompetitionAnnouncement />
               </div>
             </FadeIn>
 
             <SlideInBottom delay={1} duration={0.8}>
               <p className="text-sm sm:text-base md:text-lg mb-5 sm:mb-7 max-w-3xl mx-auto leading-relaxed text-white/95 font-medium px-4">
-                <span className="text-[#FDBC1D] font-bold">The biggest competitive programming stage in Sri Lanka is almost here.</span>
+                <span className="text-[#FDBC1D] font-bold">Congratulations to the winners, and thank you to every team that competed!</span>
               </p>
             </SlideInBottom>
 
             <SlideInBottom delay={1.2} duration={0.8}>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center w-full max-w-3xl mx-auto mb-6 sm:mb-8 px-4">
                 <Link
-                  href="/registration"
+                  href="/winners"
                   className="relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-[#FDBC1D] text-[#143C68] px-6 sm:px-8 py-2.5 sm:py-3.5 rounded-2xl text-base sm:text-lg font-bold hover:bg-[#e6a91a] transition-all duration-300 shadow-2xl transform hover:scale-105 w-full sm:w-auto"
                 >
-                  <FaRocket className="w-4 h-4 sm:w-5 sm:h-5" />
-                  <span>Register Now</span>
+                  <FaAward className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span>View Results</span>
                   <ArrowRightIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </Link>
                 <Link

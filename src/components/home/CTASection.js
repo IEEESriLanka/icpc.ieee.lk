@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { TrophyIcon, PlayIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
-import { FaRocket } from 'react-icons/fa';
+import { FaAward } from 'react-icons/fa';
 import { FadeIn, ScaleIn } from '@/components/AnimatedSection';
 
 export default function CTASection() {
@@ -24,28 +24,26 @@ export default function CTASection() {
         
         <FadeIn delay={0.2}>
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-[#143C68] mb-6 sm:mb-8 drop-shadow-lg px-4">
-            Ready to Make History?
+            Thank You, Teams!
           </h2>
         </FadeIn>
         
         <FadeIn delay={0.4}>
           <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-[#143C68] mb-12 sm:mb-16 max-w-4xl mx-auto font-semibold leading-relaxed px-4">
-            Join ICPC Sri Lanka 2026/2027 and represent your country on the world&apos;s biggest programming stage
+            ICPC Sri Lanka 2026/27 has concluded. Meet the winners, regional qualifiers, and special award recipients.
           </p>
         </FadeIn>
 
         <ScaleIn delay={0.6}>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center w-full sm:w-auto">
-            <a
-              href="https://forms.gle/aT5KV7kHCW5QkDrF9"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/winners"
               className="relative inline-flex items-center gap-3 sm:gap-4 bg-[#143C68] text-white px-8 sm:px-12 md:px-16 py-4 sm:py-6 md:py-8 rounded-2xl sm:rounded-3xl text-lg sm:text-xl md:text-2xl font-bold hover:bg-[#1e4a7a] transition-all duration-300 shadow-2xl transform hover:scale-105 w-full sm:w-auto justify-center"
             >
-              <FaRocket className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />
-              <span>Register Your Team Now</span>
+              <FaAward className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />
+              <span>View Results</span>
               <ArrowRightIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />
-            </a>
+            </Link>
 
             <Link
               href="/about"
